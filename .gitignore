@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+
+# local JSON-file data store (the mock "database" — resets if deleted)
+/.data/
+
+# screenshot/test artifacts
+/_preview/
+
+# env / secrets — NEVER commit real keys. .env.example (no real values) is kept.
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# local audit report (transient)
+scripts/.audit-report.json

@@ -1,0 +1,3 @@
+# Keep git hooks and shell scripts as LF so they run on every OS (a CRLF
+# shebang breaks `#!/bin/sh`). Everything else uses git's default handling.
+*.sh        text eol=lf

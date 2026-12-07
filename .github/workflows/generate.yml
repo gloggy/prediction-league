@@ -1,0 +1,37 @@
+name: Generate questions
+
+# Daily question bot. Runs OFF Vercel (no serverless timeout) so the slow
+# grounding + LLM work per category is fine. Generates, validates, and
+# auto-publishes the best question per non-saturated category (drops the rest).
+# See docs/AGENT_GENERATOR.md.
+#
+# Required repo secrets (same as the resolver):
+#   APP_URL, CRON_SECRET, OPENROUTER_API_KEY
+
+on:
+  workflow_dispatch: {} # run manually from the Actions tab (and DRY_RUN below)
+  # AUTO-GENERATION PAUSED (2026-06-21): the bot produced illogical questions
+  # (e.g. fictional World Cup fixtures it can't verify). Manual testing only for
+  # now — trigger from the Actions tab. Re-enable by uncommenting the schedule.
+  # schedule:
+  #   - cron: "0 4 * * *" # ~06:00–07:00 Israel time, once a day
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run generator
+        run: node scripts/agent-generator.mjs
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
